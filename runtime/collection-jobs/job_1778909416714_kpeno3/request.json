@@ -1,0 +1,13 @@
+{
+  "jobId": "job_1778909416714_kpeno3",
+  "createdAt": "2026-05-16T05:30:16.714Z",
+  "mode": "chrome",
+  "targetUrl": "https://search.jd.com/Search?keyword=%E9%A1%BE%E5%AE%B6%E5%AE%B6%E5%B1%85&enc=utf-8&suggest=1.def.0.~SAK8|MIXTAG_SAK8R,BUNCH_B_SAK8_R,SAK8_M_AM_R,SAK8_M_GUD_R,SAK8_M_LS_R,SAK8_M_mbl_R,SAK8_M_DLL1_R,SAK8_M_DLL2_R,SAK8_M_DLL3_R,SAK8_M_DLL4_R,SAK8_M_ClkRec_R,SAK8_M_cpsLayer_R,SAK8_M_MergerRelevFilter_R,SAK8_M_newware_R,SAK8_M_newware2_R,SAK8_M_MTB2_R,SAK8_M_BehavTag_R,SAK8_M_si_R,SAK8_M_DGTR_R,SAK8_M_RMMEL_R,SAK8_S_AM_R,SAK8_D_HSP_R,SAK8_O_QJCON_R,SAK8_O_QJHOT_R,SAK8_O_QJAB_R,SAK8_SC_PD_R,SAK8_SM_PB_R,SAK8_SM_PRK_R,SAK8_SM_PRC_R,SAK8_SM_PRR_R,SAK8_SS_PM_R,SAK8_CS_SHT_R|&wq=%E9%A1%BE%E5%AE%B6&pvid=6de3d93660704145bed61519087b67e2",
+  "platform": "京东",
+  "keyword": "顾家",
+  "secondaryKeyword": "",
+  "scope": "前 2 页",
+  "limit": 50,
+  "fields": [],
+  "note": "Use the logged-in Chrome page as the collection target and write the result back to result.json."
+}

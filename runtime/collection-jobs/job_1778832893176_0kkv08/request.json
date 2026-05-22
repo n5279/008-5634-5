@@ -1,0 +1,13 @@
+{
+  "jobId": "job_1778832893176_0kkv08",
+  "createdAt": "2026-05-15T08:14:53.176Z",
+  "mode": "chrome",
+  "targetUrl": "https://search.jd.com/Search?keyword=%E9%A1%BE%E5%AE%B6&enc=utf-8&suggest=5.his.0.0&wq=&pvid=ac1326ae396e4355a6a827e4f6f12586",
+  "platform": "京东",
+  "keyword": "顾家",
+  "secondaryKeyword": "沙发",
+  "scope": "前 9 页",
+  "limit": 50,
+  "fields": [],
+  "note": "Use the logged-in Chrome page as the collection target and write the result back to result.json."
+}

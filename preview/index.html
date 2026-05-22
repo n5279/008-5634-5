@@ -1,0 +1,349 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>敏华AI竞品增强看板v1.0</title>
+  <link rel="stylesheet" href="./styles.css?v=20260520a" />
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <article class="hero-card">
+        <div class="eyebrow">COMPETITOR RESEARCH SYSTEM</div>
+        <h1>敏华AI竞品增强看板v1.0</h1>
+        <p class="subcopy">针对特定平台与品牌采集相关商品资料并集中整理。</p>
+        <div class="hero-meta" id="heroMeta"></div>
+      </article>
+      <aside class="hero-card stats-grid" id="statGrid"></aside>
+    </section>
+
+    <section class="panel view-switch">
+      <div>
+        <h2 class="panel-title">视图切换</h2>
+        <p class="panel-subtitle">在竞品增强看板和项目统计分析之间切换，分别查看执行面板与统计分析结果。</p>
+      </div>
+      <div class="view-switch-actions">
+        <button class="view-tab active" id="viewDashboard" type="button">竞品增强看板</button>
+        <button class="view-tab" id="viewAnalysis" type="button">项目统计分析</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <aside class="panel filters">
+        <h2 class="panel-title">筛选条件</h2>
+        <p class="panel-subtitle">先定义采集任务，再决定是直接采集目标网页，还是通过正式任务队列执行。</p>
+
+        <div class="filters-toggle-row">
+          <button class="button secondary" id="toggleFiltersPanel" type="button" aria-expanded="false">展开筛选条件</button>
+        </div>
+
+        <div class="filters-collapsible" id="filtersCollapsible">
+        <div class="field">
+          <label for="targetUrlInput">采集目标网址</label>
+          <input id="targetUrlInput" type="url" placeholder="粘贴要采集的商品页、搜索页或类目页网址" />
+        </div>
+
+        <div class="field">
+          <label for="executionModeInput">执行模式</label>
+          <select id="executionModeInput">
+            <option value="chrome">Chrome 已登录网页优先</option>
+            <option value="html">本地页面直连</option>
+            <option value="api">API 接口导入</option>
+          </select>
+        </div>
+
+        <div class="target-box" id="apiModePanel" hidden>
+          <div class="target-box-title">API 数据接入</div>
+          <div class="field">
+            <label for="apiEndpointInput">API 端口地址</label>
+            <input id="apiEndpointInput" type="url" placeholder="https://example.com/api/products" />
+          </div>
+          <div class="field">
+            <label for="apiMethodInput">请求方式</label>
+            <select id="apiMethodInput">
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="apiDataPathInput">数据路径</label>
+            <input id="apiDataPathInput" type="text" placeholder="例如 data.items 或 records" />
+          </div>
+          <div class="field">
+            <label for="apiAuthTokenInput">授权 Token</label>
+            <input id="apiAuthTokenInput" type="text" placeholder="可留空，系统会自动加上 Bearer Token" />
+          </div>
+          <div class="field">
+            <label for="apiHeadersInput">附加请求头</label>
+            <textarea id="apiHeadersInput" rows="4" placeholder='支持 JSON 或逐行 Header: Value&#10;例如 {"x-api-key":"demo"}'></textarea>
+          </div>
+          <div class="hint" id="apiModeStatus">API 模式会通过本地服务代理拉取线上数据平台接口，并按商品字段自动映射导入到看板。</div>
+        </div>
+
+        <div class="field">
+          <label for="platformInput">平台</label>
+          <input id="platformInput" type="text" placeholder="例如：京东 / 淘宝 / 1688" />
+        </div>
+
+        <div class="field">
+          <label for="keywordInput">关键词</label>
+          <input id="keywordInput" type="text" placeholder="例如：顾家 / 芝华仕 / 沙发" />
+        </div>
+
+        <div class="field">
+          <label for="secondaryKeywordInput">副关键词</label>
+          <input id="secondaryKeywordInput" type="text" placeholder="例如：沙发 / 真皮 / 小户型" />
+        </div>
+
+        <div class="field">
+          <label for="scopeInput">抓取范围</label>
+          <input id="scopeInput" type="text" placeholder="例如：前 2 页 / 前 50 条 / 沙发类目" />
+        </div>
+
+        <div class="field">
+          <label for="limitInput">单次采集数量</label>
+          <input id="limitInput" type="number" min="1" step="1" placeholder="例如：50" />
+        </div>
+
+        <div class="field">
+          <label for="keywordSearch">结果内搜索</label>
+          <input id="keywordSearch" type="text" placeholder="搜索标题、材质、颜色、功能或备注" />
+        </div>
+
+        <div class="field">
+          <label for="pageFilter">页码</label>
+          <select id="pageFilter">
+            <option value="all">全部页码</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="storeFilter">店铺</label>
+          <select id="storeFilter">
+            <option value="all">全部店铺</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="priceFilter">价格状态</label>
+          <select id="priceFilter">
+            <option value="all">全部</option>
+            <option value="priced">仅看已补价格</option>
+            <option value="missing">仅看价格空白</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>快捷视图</label>
+          <div class="quick-tags" id="quickTags"></div>
+        </div>
+
+        <div class="legend" id="legend"></div>
+        <p class="hint">Chrome 模式会先生成正式采集任务；本地页面直连模式会直接请求目标网址并返回采集结果。</p>
+
+        <div class="actions">
+          <button class="button" id="startSearch" type="button">开始搜索</button>
+          <button class="button secondary" id="enrichByProductUrls" type="button">按产品网址补抓价格/主图</button>
+          <button class="button secondary" id="applyConfig" type="button">应用设定</button>
+          <button class="button secondary" id="resetFilters" type="button">重置筛选</button>
+        </div>
+
+        <div class="actions import-actions" style="margin-top:10px">
+          <button class="button secondary" id="clearExternalImportedDataTop" type="button">清除外部资料补充</button>
+        </div>
+
+        <div class="notes" id="runStatus" style="margin-top:14px"></div>
+        </div>
+
+        <div class="filters-compact-footer">
+          <div class="actions compact-actions">
+            <button class="button secondary" id="importExternalData" type="button">导入外部补充资料</button>
+            <button class="button" id="exportCsv" type="button">导出当前筛选CSV</button>
+          </div>
+
+        <input id="externalDataFile" type="file" accept=".json,.csv" hidden />
+        <div class="import-dropzone" id="importDropzone" tabindex="0" role="button" aria-label="拖拽导入外部资料">
+          <div class="import-dropzone-title">拖拽导入外部资料</div>
+          <div class="import-dropzone-copy">将 JSON 或 CSV 文件拖到这里，也支持点击此区域导入。</div>
+        </div>
+
+        <div class="hint" id="externalImportStatus">支持导入 JSON 或 CSV。导入资料会用于补充现有采集结果，并以明显标识区分。</div>
+        </div>
+      </aside>
+
+      <main class="section">
+        <div class="page-view" id="dashboardPage">
+        <section class="mini-grid compact-insights">
+          <article class="panel list-panel mini-panel">
+            <h2 class="panel-title">店铺分布</h2>
+            <p class="panel-subtitle">先看货源集中在哪些店铺，再决定是追单品还是追店铺策略。</p>
+            <ul id="storeList"></ul>
+          </article>
+
+          <article class="panel list-panel mini-panel">
+            <h2 class="panel-title">材质 / 颜色洞察</h2>
+            <p class="panel-subtitle">提炼当前结果里最明显的规格线索，便于竞品聚类。</p>
+            <ul id="insightList"></ul>
+          </article>
+        </section>
+
+        <section class="detail-grid">
+          <article class="panel detail-panel">
+            <h2 class="panel-title">单品深度查看</h2>
+            <p class="panel-subtitle">集中查看主图、规格、来源说明和后续补抓入口。</p>
+            <div id="detailInspector"></div>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2 class="panel-title">产品卡片</h2>
+              <p>卡片保留最关键的信息，来源说明折叠展示。</p>
+            </div>
+            <div class="card-head-actions">
+              <a class="more-link" id="openMoreCards" href="#productCardMoreSection" hidden>还有更多</a>
+              <div class="compact-count" id="cardCount"></div>
+            </div>
+          </div>
+          <div class="cards" id="cards"></div>
+        </section>
+
+        <section class="panel" id="productCardMoreSection" hidden>
+          <div class="section-head">
+            <div>
+              <h2 class="panel-title">产品卡片（更多）</h2>
+              <p>查看剩余产品卡片，支持分页浏览。</p>
+            </div>
+            <div class="card-head-actions">
+              <button class="button secondary" id="closeMoreCards" type="button">返回前 4 张</button>
+              <div class="compact-count" id="cardsMoreCount"></div>
+            </div>
+          </div>
+          <div class="cards" id="cardsMore"></div>
+          <div class="cards-pager" id="cardsMorePager"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <h2 class="panel-title">商品明细表</h2>
+              <p>适合横向比对关键字段，并配合筛选条件快速导出。</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <button class="button secondary" id="openCompareModal" type="button" disabled>产品 PK 对比</button>
+              <button class="button secondary" id="clearCompareSelection" type="button">清空已选</button>
+              <button class="button secondary" id="resetProductTable" type="button">重置产品明细表</button>
+              <button class="button secondary" id="clearExternalImportedData" type="button">清除外部资料补充</button>
+              <div class="compact-count" id="compareSelectionCount">已选 0 项</div>
+              <div class="compact-count" id="tableCount"></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>选择</th>
+                  <th>商品名称(产品名称)</th>
+                  <th>产品网址</th>
+                  <th>品牌</th>
+                  <th>店铺</th>
+                  <th>当前价格</th>
+                  <th>优惠后价格</th>
+                  <th>优惠前价格</th>
+                  <th>价格来源</th>
+                  <th>主图状态</th>
+                  <th>材质</th>
+                  <th>颜色</th>
+                  <th>尺寸</th>
+                  <th>功能</th>
+                  <th>页码</th>
+                  <th>页内排名</th>
+                  <th>补强状态</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+        </div>
+        <div class="compare-modal" id="compareModal" hidden>
+          <div class="compare-modal-backdrop" id="compareModalBackdrop"></div>
+          <section class="compare-modal-panel">
+            <div class="section-head">
+              <div>
+                <h2 class="panel-title">产品 PK 对比</h2>
+                <p class="panel-subtitle" id="compareModalSummary">请选择 2~3 个商品进行对比。</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <button class="button secondary" id="compareModalClear" type="button">清空已选</button>
+                <button class="button secondary" id="closeCompareModal" type="button">关闭</button>
+              </div>
+            </div>
+            <div class="table-wrap compare-table-wrap">
+              <table class="compare-table" id="compareTable"></table>
+            </div>
+          </section>
+        </div>
+
+        <div class="page-view analysis-page" id="analysisPage" hidden>
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h2 class="panel-title">项目统计总览</h2>
+                <p>汇总当前筛选范围内的采集数据与外部导入数据，快速判断覆盖率、补充率和分析重点。</p>
+              </div>
+            </div>
+            <div class="analysis-card-grid" id="analysisSummary"></div>
+          </section>
+
+          <section class="analysis-grid">
+            <article class="panel list-panel">
+              <h2 class="panel-title">数据来源统计</h2>
+              <p class="panel-subtitle">区分系统采集与外部导入，判断补充资料占比和字段增益。</p>
+              <ul id="analysisSourceList"></ul>
+            </article>
+
+            <article class="panel list-panel">
+              <h2 class="panel-title">品牌店铺/商品数量</h2>
+              <p class="panel-subtitle">优先识别头部品牌和高频店铺，辅助竞品跟踪和渠道判断。</p>
+              <ul id="analysisConcentrationList"></ul>
+            </article>
+          </section>
+
+          <section class="analysis-grid">
+            <article class="panel list-panel">
+              <h2 class="panel-title">属性分布</h2>
+              <p class="panel-subtitle">观察材质、风格、颜色、功能的高频组合，快速建立竞品轮廓。</p>
+              <ul id="analysisAttributeList"></ul>
+            </article>
+
+            <article class="panel">
+              <h2 class="panel-title">价格带分布</h2>
+              <p class="panel-subtitle">按优惠后价格优先统计，缺失时回退到当前价格，辅助选品与定位分析。</p>
+              <div class="analysis-bars" id="analysisPriceBands"></div>
+            </article>
+          </section>
+
+          <section class="analysis-grid">
+            <article class="panel">
+              <h2 class="panel-title">颜色分布图表</h2>
+              <p class="panel-subtitle">按当前筛选结果统计颜色出现频次，快速识别主流色系和集中项。</p>
+              <div class="analysis-chart-list" id="analysisColorChart"></div>
+            </article>
+            <article class="panel">
+              <h2 class="panel-title">风格分布图表</h2>
+              <p class="panel-subtitle">按当前筛选结果统计风格频次，辅助判断产品带和页面表达方向。</p>
+              <div class="analysis-chart-list" id="analysisStyleChart"></div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js?v=20260521a"></script>
+</body>
+</html>
+

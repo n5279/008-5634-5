@@ -1,0 +1,8 @@
+{
+  "jobId": "job_1778909687329_8tik4q",
+  "status": "queued",
+  "createdAt": "2026-05-16T05:34:47.329Z",
+  "updatedAt": "2026-05-16T05:34:47.329Z",
+  "message": "Chrome collection job has been queued. A Chrome executor should pick it up.",
+  "progress": 0
+}

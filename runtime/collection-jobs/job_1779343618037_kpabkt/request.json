@@ -1,0 +1,13 @@
+{
+  "jobId": "job_1779343618037_kpabkt",
+  "createdAt": "2026-05-21T06:06:58.037Z",
+  "mode": "chrome",
+  "targetUrl": "https://item.jd.com/100052101922.html",
+  "platform": "京东",
+  "keyword": "顾家",
+  "secondaryKeyword": "",
+  "scope": "前 2 页",
+  "limit": 50,
+  "fields": [],
+  "note": "Use the logged-in Chrome page as the collection target and write the result back to result.json."
+}
